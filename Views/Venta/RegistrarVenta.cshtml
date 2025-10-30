@@ -1,0 +1,35 @@
+﻿@model List<PanaderiaMVC.Models.Producto>
+
+<h2>Registrar Venta</h2>
+
+<form asp-action="RegistrarVenta" method="post">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>
+                        @Model[i].Nombre
+                        <input type="hidden" name="detalles[@i].ProductoId" value="@Model[i].Id" />
+                        <input type="hidden" name="detalles[@i].Precio" value="@Model[i].Precio" />
+                    </td>
+                    <td>$@Model[i].Precio</td>
+                    <td>@Model[i].Stock</td>
+                    <td>
+                        <input type="number" name="detalles[@i].Cantidad" value="0" min="0" max="@Model[i].Stock" class="form-control" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-success">Registrar Venta</button>
+</form>

@@ -1,0 +1,28 @@
+﻿@model List<PanaderiaMVC.Models.Producto>
+
+<h2>Lista de Productos</h2>
+
+<a class="btn btn-success" href="/Producto/Create">Agregar Producto</a>
+
+<table class="table mt-3">
+    <tr>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>Categoría</th>
+        <th>Acciones</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Nombre</td>
+            <td>@item.Precio</td>
+            <td>@item.Stock</td>
+            <td>@item.Categoria</td>
+            <td>
+                <a href="/Producto/Edit/@item.Id" class="btn btn-warning btn-sm">Editar</a>
+                <a href="/Producto/Delete/@item.Id" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,16 @@
+﻿@model PanaderiaMVC.Models.Producto
+
+<h2>¿Estás seguro que deseas eliminar este producto?</h2>
+
+<div>
+    <strong>Nombre:</strong> @Model.Nombre <br />
+    <strong>Precio:</strong> @Model.Precio <br />
+    <strong>Stock:</strong> @Model.Stock <br />
+    <strong>Categoría:</strong> @Model.Categoria
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

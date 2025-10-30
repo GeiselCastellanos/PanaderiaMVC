@@ -1,0 +1,31 @@
+﻿@{
+    var productos = ViewBag.Productos as List<PanaderiaMVC.Models.Producto> ?? new List<PanaderiaMVC.Models.Producto>();
+}
+
+<h2>Registrar Venta</h2>
+
+<form method="post">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < productos.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <input type="hidden" name="productoIds" value="@productos[i].Id" />
+                        @productos[i].Nombre
+                    </td>
+                    <td>
+                        <input type="number" name="cantidades" value="0" min="0" class="form-control" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-success">Registrar Venta</button>
+</form>

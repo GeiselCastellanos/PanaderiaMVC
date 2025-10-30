@@ -1,0 +1,32 @@
+﻿@model List<dynamic>
+
+<h2>Historial de Ventas</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Productos</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var venta in Model)
+        {
+            <tr>
+                <td>@venta.Id</td>
+                <td>@venta.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>$@venta.Total</td>
+                <td>
+                    <ul>
+                        @foreach (var detalle in venta.Detalles)
+                        {
+                            <li>@detalle.Nombre - @detalle.Cantidad x $@detalle.Precio</li>
+                        }
+                    </ul>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
